@@ -11,6 +11,8 @@
 | [baidu-netdisk-transfer](skills/baidu-netdisk-transfer/SKILL.md) | 規劃傳輸、沿原嘗試續傳，並以完整雜湊驗證獨立回下載。 |
 | [local-disk-maintenance](skills/local-disk-maintenance/SKILL.md) | 檢查容量、產生有限清單，驗證已授權的清理或 APFS 壓縮。 |
 
+影片在終端機[回讀一次真實百度網盤傳輸的收據](https://www.youtube.com/watch?v=2yx7o8pbXxM)，比對原件與下載到空目錄的 29 位元組示範檔，確認兩者的 SHA-256 相同。
+
 ## 先檢查命令介面
 
 在儲存庫根目錄執行下列命令，只顯示說明或安裝預覽，不會安裝技能、上傳或清理：

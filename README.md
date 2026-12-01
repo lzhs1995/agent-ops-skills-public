@@ -11,6 +11,8 @@ Two portable skills for verified Baidu Netdisk transfers and bounded local disk 
 | [baidu-netdisk-transfer](skills/baidu-netdisk-transfer/SKILL.md) | Plan transfers, resume original attempts, and verify independent downloads against full hashes. |
 | [local-disk-maintenance](skills/local-disk-maintenance/SKILL.md) | Inspect capacity, prepare bounded plans, and verify authorized cleanup or APFS compression. |
 
+Watch the terminal [read back the receipts from a real Baidu Netdisk transfer](https://www.youtube.com/watch?v=2yx7o8pbXxM), showing that a 29-byte sample downloaded into an empty directory has the same SHA-256 as the original.
+
 ## Try the command interfaces
 
 From the repository root, these commands show help without installing skills or starting an operation:

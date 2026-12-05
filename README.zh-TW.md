@@ -9,7 +9,6 @@
 [![Portable checks](https://github.com/lzhs1995/agent-ops-skills-public/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lzhs1995/agent-ops-skills-public/actions/workflows/test.yml)
 ![Python 3.11+, standard library only](https://img.shields.io/badge/Python-3.11%2B_standard_library-356484)
 ![macOS · Windows](https://img.shields.io/badge/platform-macOS_%C2%B7_Windows-555)
-![No license file](https://img.shields.io/badge/license-none_added-lightgrey)
 
 [English](README.md) · 繁體中文
 

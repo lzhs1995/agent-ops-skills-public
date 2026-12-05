@@ -60,7 +60,7 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/secret_check.py --history
 ```
 
-CI runs both commands on Ubuntu and Windows with Python 3.14. On 2026-12-05 they ended like this on `c78ec06`:
+CI runs both commands on Ubuntu and Windows with Python 3.14. A local run at `c78ec06` on 2026-12-05 ended like this; `history_blobs` varies with the refs in your clone:
 
 ```text
 Ran 44 tests in 7.433s

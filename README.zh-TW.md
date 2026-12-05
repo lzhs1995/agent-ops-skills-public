@@ -60,7 +60,7 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/secret_check.py --history
 ```
 
-CI 在 Ubuntu 與 Windows 上以 Python 3.14 執行這兩條命令。2026-12-05 在 `c78ec06` 上的結尾如下：
+CI 在 Ubuntu 與 Windows 上以 Python 3.14 執行這兩條命令。以下是 2026-12-05 在 `c78ec06` 上本機執行的結尾；`history_blobs` 會隨克隆中的 refs 而不同：
 
 ```text
 Ran 44 tests in 7.433s

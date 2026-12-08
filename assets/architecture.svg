@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="922" viewBox="0 0 1200 922" role="img" aria-labelledby="title desc">
+  <title id="title">Disk maintenance and Netdisk transfers</title>
+  <desc id="desc">Two independent Python command paths for local disk operations and verified cloud transfers. Mole is an optional, separately invoked utility. Automatic remote checks use OpenAPI or web; desktop plans require native action.</desc>
+  <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8" fill="#35535d"/></marker></defs>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#153539}.title{font-size:36px;font-weight:bold}.h{font-size:22px;font-weight:bold}.id{font-family:Menlo,monospace;font-size:20px;font-weight:bold}.p{font-size:18px}.sm{font-size:15px;fill:#304d52}.box{stroke-width:1.4}.call,.read{fill:none;stroke:#35535d;stroke-width:2.2;marker-end:url(#tip)}.read{stroke-dasharray:6 5}</style>
+  <rect width="1200" height="922" fill="#f5f7f5"/>
+  <text x="31" y="51" class="title">Disk maintenance and Netdisk transfers</text>
+  <rect class="box" x="24" y="76" width="714" height="766" rx="6" fill="#ffffff" stroke="#c2cccc"/>
+  <rect class="box" x="822" y="76" width="354" height="766" rx="6" fill="#ffffff" stroke="#c2cccc"/>
+  <text x="44" y="110" class="h">Repository commands and records</text>
+  <text x="842" y="110" class="h">External tools and services</text>
+  <text x="45" y="151" class="id">agentops/disk.py</text>
+  <rect class="box" x="44" y="168" width="674" height="103" rx="6" fill="#e3eff4" stroke="#8ca8b1"/>
+  <text x="58" y="196" class="h">check / plan</text>
+  <text x="58" y="222" class="p">Measure available space; scan the selected roots.</text>
+  <text x="58" y="245" class="p">Save candidate identities and SHA-256 digests to a plan.</text>
+  <rect class="box" x="842" y="168" width="314" height="103" rx="6" fill="#e2efe6" stroke="#8aaa95"/>
+  <text x="856" y="196" class="h">Local OS and filesystem</text>
+  <text x="856" y="222" class="p">Read capacity and file metadata.</text>
+  <text x="856" y="245" class="p">macOS also reads APFS capacity.</text>
+  <path d="M718 205H840" class="call"/>
+  <path d="M842 240H720" class="read"/>
+  <rect class="box" x="44" y="288" width="674" height="107" rx="6" fill="#e3eff4" stroke="#8ca8b1"/>
+  <text x="58" y="316" class="h">apply → verify</text>
+  <text x="58" y="342" class="p">Apply the authorized plan and record results for each file.</text>
+  <text x="58" y="365" class="p">Verify the receipts and sample capacity twice.</text>
+  <rect class="box" x="842" y="288" width="314" height="107" rx="6" fill="#e2efe6" stroke="#8aaa95"/>
+  <text x="856" y="316" class="h">Local filesystem</text>
+  <text x="856" y="342" class="p">Remove eligible cache files; or</text>
+  <text x="856" y="365" class="p">compress eligible APFS files.</text>
+  <path d="M718 323H840" class="call"/>
+  <path d="M842 360H720" class="read"/>
+  <rect class="box" x="44" y="410" width="674" height="77" rx="6" fill="#f3eaf3" stroke="#ab91ad"/>
+  <text x="58" y="438" class="h">Disk skill guide</text>
+  <text x="58" y="464" class="p">An operator can invoke Mole separately to preview cleanup.</text>
+  <rect class="box" x="842" y="410" width="314" height="77" rx="6" fill="#e2efe6" stroke="#8aaa95"/>
+  <text x="856" y="438" class="h">Mole CLI</text>
+  <text x="856" y="464" class="p">Optional, operator-invoked tool.</text>
+  <path d="M718 451H840" class="call"/>
+  <text x="45" y="532" class="id">agentops/netdisk.py</text>
+  <rect class="box" x="44" y="550" width="674" height="106" rx="6" fill="#e3eff4" stroke="#8ca8b1"/>
+  <text x="58" y="578" class="h">doctor / plan</text>
+  <text x="58" y="604" class="p">Local doctor checks client presence and credential availability.</text>
+  <text x="58" y="627" class="p">Auto planning probes the service and saves a source manifest.</text>
+  <rect class="box" x="842" y="550" width="314" height="106" rx="6" fill="#e2efe6" stroke="#8aaa95"/>
+  <text x="856" y="578" class="h">Baidu desktop client</text>
+  <text x="856" y="604" class="p">Detected locally. A desktop plan</text>
+  <text x="856" y="627" class="p">requires a native action.</text>
+  <path d="M842 601H720" class="read"/>
+  <rect class="box" x="44" y="670" width="674" height="149" rx="6" fill="#f3eaf3" stroke="#ab91ad"/>
+  <text x="58" y="698" class="h">task.json → upload / resume → download → verify</text>
+  <text x="58" y="724" class="p">OpenAPI or web transfers use the saved task and confirmed chunks.</text>
+  <text x="58" y="747" class="p">Read back a separate file. Match size and full SHA-256;</text>
+  <text x="58" y="770" class="p">check archive contents when applicable.</text>
+  <rect class="box" x="842" y="670" width="314" height="149" rx="6" fill="#e2efe6" stroke="#8aaa95"/>
+  <text x="856" y="698" class="h">Baidu Netdisk service</text>
+  <text x="856" y="724" class="p">OpenAPI or web account checks;</text>
+  <text x="856" y="747" class="p">chunk upload, server-side merge,</text>
+  <text x="856" y="770" class="p">and independent download.</text>
+  <path d="M718 713H840" class="call"/>
+  <path d="M842 780H720" class="read"/>
+  <path d="M718 624H772V689H840" class="call"/>
+  <rect class="box" x="25" y="860" width="1150" height="44" rx="6" fill="#fff" stroke="#cad3cf"/>
+  <text x="42" y="887" class="sm">Blue: commands</text>
+  <text x="200" y="887" class="sm">Purple: guide or task record</text>
+  <text x="440" y="887" class="sm">Green: external</text>
+  <path d="M635 881H676" class="call"/>
+  <text x="687" y="887" class="sm">command or request</text>
+  <path d="M908 881H949" class="read"/>
+  <text x="959" y="887" class="sm">result or read</text>
+</svg>

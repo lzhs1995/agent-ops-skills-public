@@ -32,6 +32,34 @@
 
 影片在終端機[回讀一次真實百度網盤傳輸的收據](https://www.youtube.com/watch?v=2yx7o8pbXxM)，比對原件與下載到空目錄的 29 位元組示範檔，確認兩者的 SHA-256 相同。
 
+## 功能
+
+![三個 XTerm 回執畫面依序顯示上傳狀態、下載驗證及磁碟清理預覽](assets/features.png)
+
+*圖 1. [公開示範影片](https://www.youtube.com/watch?v=2yx7o8pbXxM)以獨立的 XTerm 畫面讀回已儲存的 CLI 回執，只顯示選定欄位。範例檔案含 29 位元組的合成資料。*
+
+### 1. 讀取上傳回執
+
+上傳回執顯示 `UPLOADED`，遠端檔案大小為 29 位元組，此時仍待驗證。保留原始任務，才能把後續獨立下載的結果與同一次傳輸核對。
+
+### 2. 驗證下載內容
+
+範例檔案下載至空目錄後，來源與下載副本的完整 SHA-256 相符，`cmp` 也傳回結束碼 0。驗證回執顯示 `VERIFIED`。
+
+### 3. 預覽磁碟清理
+
+磁碟掃描列出一個候選檔案，合計 29 位元組，並顯示 `scan_partial=false`。這是計畫列出的容量。要知道實際釋放多少空間，須在獲授權的操作後重新量測可用容量。
+
+## 架構
+
+![網盤傳輸從來源清單到獨立下載驗證的流程，以及另一條磁碟規劃與容量核查流程](assets/architecture.png)
+
+*圖 2. 實線表示請求或操作，虛線表示讀取或傳回結果。*
+
+- **規劃及續傳。** `agent-netdisk` 將來源檔案身分、完整 SHA-256 與分塊摘要記入任務。計畫選定 OpenAPI、網頁或桌面用戶端路徑；桌面路徑會記下仍需透過原生用戶端操作。[傳輸規劃程式](agentops/netdisk.py)
+- **核對回下載的檔案。** 驗證程式比較獨立下載副本與原始檔案的大小及 SHA-256，並核對下載回執或遠端觀察紀錄，確認這份副本來自指定任務與目的地。[網盤傳輸指南](skills/baidu-netdisk-transfer/SKILL.md)
+- **規劃磁碟作業。** `agent-disk` 量測可用空間，並在設定的根目錄下列出符合條件的檔案。套用計畫前須另取得授權，再次核對選取的檔案。macOS 指南另外說明如何使用外部工具 Mole 預覽。[磁碟程式](agentops/disk.py) · [Mole 使用說明](skills/local-disk-maintenance/references/floor-sampling-and-mole.md)
+
 ## 先檢查命令介面
 
 在儲存庫根目錄執行下列命令，只顯示說明或安裝預覽，不會安裝技能、上傳或清理：
@@ -89,7 +117,25 @@ OK
 
 ## 相關專案
 
-- [ccc](https://github.com/lzhs1995/ccc)：在同一個終端機裡接續停下的 Codex 或 Claude Code 工作階段。
-- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote)：讓 Mac 上的 agent 在 Windows 電腦執行已授權工作並取回經校驗的結果。
-- [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit)：Agent 執行環境的合成恢復檢查與有界診斷。
-- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration)：macOS 終端裡 Codex 與 Claude Code 的證據綁定交接。
+![圖 3. 磁碟維護技能說明如何選用 Mole 在 macOS 預覽磁碟用量。](assets/related-projects.png)
+
+核查於臺北時間 2026-12-09 01:27。GitHub 將本儲存庫與下列五個專案均標示為非 fork。
+
+### 外部工具
+
+| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [tw93/Mole](https://github.com/tw93/Mole) | macOS 可選用的預覽工具。其分析命令會開啟以 Go 撰寫的磁碟分析器。技能說明如何先預覽，再量測實際可用空間。 [原始碼](https://github.com/tw93/Mole/blob/4dfb79354ccb9e8ae573dc90c57b1f93e5fddd8e/bin/analyze.sh#L8-L15) | 77,585 | GPL-3.0 | [2026-12-08 16:04:48](https://github.com/tw93/Mole/commit/4dfb79354ccb9e8ae573dc90c57b1f93e5fddd8e) |
+
+本次文件更新未複製 Mole 的程式碼。 [預覽與容量量測指南](https://github.com/lzhs1995/agent-ops-skills-public/blob/3bd47153f768d8cd366b17e0a47f250dbabbab97/skills/local-disk-maintenance/references/floor-sampling-and-mole.md#L50-L61)
+
+相同點：兩者都協助判斷 Mac 上哪些檔案可以移除，也都能在刪除前先預覽（`mo clean --dry-run`、`agent-disk plan`）。不同點：Mole 是通用的清理、解除安裝、磁碟分析與系統監看工具，依自己的清理類別選取目標。`agent-disk` 只處理計畫中記錄了檔案身分與 SHA-256 的檔案，套用計畫前須另取得授權，回收量以操作後量測的可用容量為準，不採用估計大小。[Mole 功能](https://github.com/tw93/Mole#features)
+
+### 同一維護者的相關工具
+
+| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [ccc](https://github.com/lzhs1995/ccc) | 在原終端裡繼續執行停住的 Codex 或 Claude Code 工作階段。 [原始碼](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
+| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | 從 Mac 在 Windows 電腦上執行已獲授權的工作，再取回結果核驗。 [原始碼](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
+| [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) | 提供限定範圍的診斷與合成復原檢查，包括重設終端輸入模式。 [原始碼](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/terminal_modes.sh#L1-L6) | 0 | 未標示 | [2026-12-05 21:27:27](https://github.com/lzhs1995/runtime-recovery-kit/commit/7911727fb68884fd94eae4c3ab23fb36ac6f272e) |
+| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | 協調既有 agent 工作階段之間的分工、交接及交付證據。 [原始碼](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |

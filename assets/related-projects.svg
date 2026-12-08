@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="428" viewBox="0 0 1160 428" role="img" aria-labelledby="title desc">
+  <title id="title">Mole and the macOS disk maintenance skill</title>
+  <desc id="desc">An operator can use Mole to inspect disk usage on macOS. The agent-ops skill documents preview commands, how to interpret their output, and how to measure free space.</desc>
+  <style>
+    text {font-family:Helvetica,Arial,sans-serif;fill:#213640}
+    .title {font-size:31px;font-weight:bold}
+    .heading {font-size:24px;font-weight:bold}
+    .role {font-size:17px;font-weight:bold;fill:#28594f}
+    .detail {font-size:18px}
+  </style>
+  <rect width="1160" height="428" fill="white"/>
+  <text class="title" x="32" y="52">Previewing disk usage on macOS</text>
+  <rect x="32" y="85" width="460" height="151" rx="6" fill="#ecf4f0" stroke="#8eb4a6"/>
+  <text class="role" x="53" y="119">This repository</text>
+  <text class="heading" x="53" y="155">Local disk maintenance skill</text>
+  <text class="detail" x="53" y="188">Documents how to preview candidate files</text>
+  <text class="detail" x="53" y="214">and measure available space.</text>
+  <path d="M505 159h135m-13-9 13 9-13 9" fill="none" stroke="#357369" stroke-width="3" stroke-linejoin="round"/>
+  <text class="detail" x="574" y="142" text-anchor="middle">recommends</text>
+  <rect x="660" y="85" width="468" height="151" rx="6" fill="#edf2f7" stroke="#9ab4c9"/>
+  <text class="role" x="681" y="119">Optional external tool</text>
+  <text class="heading" x="681" y="155">tw93/Mole</text>
+  <text class="detail" x="681" y="188">The operator runs mo analyze to inspect disk</text>
+  <text class="detail" x="681" y="214">usage in Mole's interactive analyzer.</text>
+  <line x1="32" y1="273" x2="1128" y2="273" stroke="#c5d4d9"/>
+  <text class="heading" x="32" y="318">Other projects in the collection</text>
+  <text class="detail" x="32" y="357">ccc resumes stalled sessions. Cross-device Remote runs authorized work on Windows.</text>
+  <text class="detail" x="32" y="391">Runtime Recovery Kit checks local agent tools. Multi-Agent Collaboration coordinates handoffs.</text>
+</svg>

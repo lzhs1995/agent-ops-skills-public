@@ -32,6 +32,34 @@ Two portable skills for verified Baidu Netdisk transfers and bounded local disk 
 
 Watch the terminal [read back the receipts from a real Baidu Netdisk transfer](https://www.youtube.com/watch?v=2yx7o8pbXxM), showing that a 29-byte sample downloaded into an empty directory has the same SHA-256 as the original.
 
+## Features
+
+![Three XTerm receipt views showing upload status, download verification and a disk cleanup preview](assets/features.png)
+
+*Figure 1. The [published demo](https://www.youtube.com/watch?v=2yx7o8pbXxM) uses a dedicated XTerm display to read selected fields from saved CLI receipts. The sample file contains 29 bytes of synthetic data.*
+
+### 1. Read the upload receipt
+
+The upload receipt reports `UPLOADED` and a remote size of 29 bytes. Verification is still pending here. Keep the original task so the independent download can be checked against the same transfer.
+
+### 2. Verify the downloaded bytes
+
+The sample was downloaded into an empty directory. The full SHA-256 values of the source and downloaded copy match, and `cmp` exits with code 0. The verification receipt reports `VERIFIED`.
+
+### 3. Preview disk cleanup
+
+The disk scan lists one candidate totalling 29 bytes and reports `scan_partial=false`. This is the size in the plan. Actual space recovered is measured by sampling capacity after an authorized operation.
+
+## Architecture
+
+![The netdisk path from a source manifest to an independently verified download, and the separate disk planning and capacity checks](assets/architecture.png)
+
+*Figure 2. Solid arrows show requests or actions. Dashed arrows show reads or results.*
+
+- **Plan and resume a transfer.** `agent-netdisk` records the source identity, full SHA-256 and block digests in the task. The plan selects an OpenAPI, Web or desktop route. On the desktop route the task records that a native action is required. [Transfer planner](agentops/netdisk.py)
+- **Verify the return trip.** The verifier checks the separate downloaded file against the original size and SHA-256. It also checks the download receipt or recorded remote observation that ties the bytes to the intended task and destination. [Transfer guide](skills/baidu-netdisk-transfer/SKILL.md)
+- **Plan disk work.** `agent-disk` samples available space and lists eligible files under the configured roots. Applying a plan requires separate authorization and a recheck of the selected files. The macOS guide also describes optional previews with the external Mole command. [Disk implementation](agentops/disk.py) · [Mole guidance](skills/local-disk-maintenance/references/floor-sampling-and-mole.md)
+
 ## Try the command interfaces
 
 From the repository root, these commands show help without installing skills or starting an operation:
@@ -89,7 +117,23 @@ The original source snapshot did not include a `LICENSE` file; this export adds 
 
 ## Related projects
 
-- [ccc](https://github.com/lzhs1995/ccc): continues stalled Codex or Claude Code sessions in the same terminal.
-- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote): runs authorized work on a Windows PC from a Mac agent and brings back verified results.
-- [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit): synthetic recovery checks and bounded diagnostics for agent runtimes.
-- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration): evidence-bound handoffs between Codex and Claude Code in macOS terminals.
+![Figure 3. The disk maintenance skill documents Mole as an optional macOS preview tool.](assets/related-projects.png)
+
+Checked on 2026-12-09 at 01:27 Taipei time. GitHub identifies this repository and all five projects below as non-forks.
+
+### External tool
+
+| Project | Role | Stars | SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [tw93/Mole](https://github.com/tw93/Mole) | Optional macOS preview tool. Its analysis command opens a Go disk analyzer. The skill describes using the preview before measuring available space. [Source](https://github.com/tw93/Mole/blob/4dfb79354ccb9e8ae573dc90c57b1f93e5fddd8e/bin/analyze.sh#L8-L15) | 77,585 | GPL-3.0 | [2026-12-08 16:04:48](https://github.com/tw93/Mole/commit/4dfb79354ccb9e8ae573dc90c57b1f93e5fddd8e) |
+
+This documentation update uses no Mole code. [Preview and measurement guide](https://github.com/lzhs1995/agent-ops-skills-public/blob/3bd47153f768d8cd366b17e0a47f250dbabbab97/skills/local-disk-maintenance/references/floor-sampling-and-mole.md#L50-L61)
+
+### Related tools by the same maintainer
+
+| Project | Role | Stars | SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [ccc](https://github.com/lzhs1995/ccc) | Resumes stalled Codex or Claude Code sessions in the same terminal. [Source](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
+| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | Runs authorized work on a Windows PC from a Mac and returns the result for verification. [Source](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
+| [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) | Provides bounded diagnostics and synthetic recovery checks, including a terminal input-mode reset. [Source](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/terminal_modes.sh#L1-L6) | 0 | Unspecified | [2026-12-05 21:27:27](https://github.com/lzhs1995/runtime-recovery-kit/commit/7911727fb68884fd94eae4c3ab23fb36ac6f272e) |
+| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | Coordinates assignments and evidence-based handoffs between existing agent sessions. [Source](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |

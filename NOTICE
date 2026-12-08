@@ -1,0 +1,13 @@
+Agent Ops Skills
+
+Figure 1 uses crops from the project's published demonstration.
+The XTerm display reads selected fields from a saved transfer receipt
+and a disk preview for a synthetic sample.
+https://www.youtube.com/watch?v=2yx7o8pbXxM
+
+Mole is an optional macOS tool referenced by the disk maintenance guide.
+Upstream project: tw93/Mole (GPL-3.0).
+https://github.com/tw93/Mole
+
+The diagrams were drawn for this documentation. No Mole source code was
+copied into this change.

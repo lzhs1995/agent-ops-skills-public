@@ -129,6 +129,8 @@ Checked on 2026-12-09 at 01:27 Taipei time. GitHub identifies this repository an
 
 This documentation update uses no Mole code. [Preview and measurement guide](https://github.com/lzhs1995/agent-ops-skills-public/blob/3bd47153f768d8cd366b17e0a47f250dbabbab97/skills/local-disk-maintenance/references/floor-sampling-and-mole.md#L50-L61)
 
+What they share: both help decide what to remove from a Mac, and both can show a preview before anything is deleted (`mo clean --dry-run`, `agent-disk plan`). Where they differ: Mole is a general cleaner, uninstaller, disk analyzer and system monitor that picks targets from its own cleanup categories. `agent-disk` acts only on files saved in a plan with their identity and SHA-256, needs separate authorization to apply that plan, and reports recovered space from capacity samples taken after the operation, not from a size estimate. [Mole features](https://github.com/tw93/Mole#features)
+
 ### Related tools by the same maintainer
 
 | Project | Role | Stars | SPDX | Latest `main` commit (UTC) |

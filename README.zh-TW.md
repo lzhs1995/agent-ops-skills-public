@@ -129,6 +129,8 @@ OK
 
 本次文件更新未複製 Mole 的程式碼。 [預覽與容量量測指南](https://github.com/lzhs1995/agent-ops-skills-public/blob/3bd47153f768d8cd366b17e0a47f250dbabbab97/skills/local-disk-maintenance/references/floor-sampling-and-mole.md#L50-L61)
 
+相同點：兩者都協助判斷 Mac 上哪些檔案可以移除，也都能在刪除前先預覽（`mo clean --dry-run`、`agent-disk plan`）。不同點：Mole 是通用的清理、解除安裝、磁碟分析與系統監看工具，依自己的清理類別選取目標。`agent-disk` 只處理計畫中記錄了檔案身分與 SHA-256 的檔案，套用計畫前須另取得授權，回收量以操作後量測的可用容量為準，不採用估計大小。[Mole 功能](https://github.com/tw93/Mole#features)
+
 ### 同一維護者的相關工具
 
 | 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |

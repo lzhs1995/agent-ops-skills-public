@@ -12,7 +12,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Try the commands](#try-the-command-interfaces) · [Use with an agent](#use-with-an-agent) · [Verify a checkout](#verify-a-checkout)
+[Watch the demo](#demo) · [Try the commands](#try-the-command-interfaces) · [Use with an agent](#use-with-an-agent) · [Verify a checkout](#verify-a-checkout) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 </div>
 
@@ -139,3 +139,35 @@ What they share: both help decide what to remove from a Mac, and both can show a
 | [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | Runs authorized work on a Windows PC from a Mac and returns the result for verification. [Source](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
 | [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) | Provides bounded diagnostics and synthetic recovery checks, including a terminal input-mode reset. [Source](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/terminal_modes.sh#L1-L6) | 0 | Unspecified | [2026-12-05 21:27:27](https://github.com/lzhs1995/runtime-recovery-kit/commit/7911727fb68884fd94eae4c3ab23fb36ac6f272e) |
 | [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | Coordinates assignments and evidence-based handoffs between existing agent sessions. [Source](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
+
+## Changelog
+
+| Date | Changes | Pull request |
+| --- | --- | --- |
+| 2026-12-09 | Added feature, architecture and related-project sections to the English and Traditional Chinese READMEs, with diagrams and source notes. | [#3](https://github.com/lzhs1995/agent-ops-skills-public/pull/3) |
+| 2026-12-06 | Refreshed the README front page, added agent hand-off guidance, and documented real test and privacy-check output. | [#2](https://github.com/lzhs1995/agent-ops-skills-public/pull/2) |
+| 2026-12-01 | Linked the project demonstration video from the English and Traditional Chinese introductions. | [#1](https://github.com/lzhs1995/agent-ops-skills-public/pull/1) |
+
+No tagged releases yet. Full history: [CHANGELOG.md](CHANGELOG.md) and [merged pull requests](https://github.com/lzhs1995/agent-ops-skills-public/pulls?q=is%3Apr+is%3Amerged).
+
+## Citation
+
+If Agent Ops Skills contributes to published work, please cite it:
+
+```text
+Lu, R. Agent Ops Skills [Computer software]. https://github.com/lzhs1995/agent-ops-skills-public
+```
+
+```bibtex
+@software{Lu_Agent_Ops_Skills,
+author = {Lu, Ruipeng},
+title = {{Agent Ops Skills}},
+url = {https://github.com/lzhs1995/agent-ops-skills-public}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/agent-ops-skills-public&type=Date)](https://star-history.com/#lzhs1995/agent-ops-skills-public&Date)

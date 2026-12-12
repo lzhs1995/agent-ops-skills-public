@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: Agent Ops Skills
+abstract: >-
+  Two agent skills: Baidu Netdisk transfers that resume the original attempt and verify downloads by full hash, and disk cleanup that stays within a bounded, authorized plan.
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: 盧瑞鵬
+    affiliation: Renmin University of China
+repository-code: https://github.com/lzhs1995/agent-ops-skills-public
+url: https://github.com/lzhs1995/agent-ops-skills-public
+keywords:
+  - agent skills
+  - Baidu Netdisk
+  - disk maintenance
+  - macOS
+  - Windows

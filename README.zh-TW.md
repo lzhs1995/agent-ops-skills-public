@@ -12,7 +12,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [先檢查命令介面](#先檢查命令介面) · [跨 Agent 使用](#跨-agent-使用) · [驗證來源](#驗證來源)
+[觀看示範](#demo) · [先檢查命令介面](#先檢查命令介面) · [跨 Agent 使用](#跨-agent-使用) · [驗證來源](#驗證來源) · [更新紀錄](#更新紀錄) · [引用](#引用) · [Star 歷史](#star-歷史)
 
 </div>
 
@@ -139,3 +139,35 @@ OK
 | [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | 從 Mac 在 Windows 電腦上執行已獲授權的工作，再取回結果核驗。 [原始碼](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
 | [runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) | 提供限定範圍的診斷與合成復原檢查，包括重設終端輸入模式。 [原始碼](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/terminal_modes.sh#L1-L6) | 0 | 未標示 | [2026-12-05 21:27:27](https://github.com/lzhs1995/runtime-recovery-kit/commit/7911727fb68884fd94eae4c3ab23fb36ac6f272e) |
 | [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | 協調既有 agent 工作階段之間的分工、交接及交付證據。 [原始碼](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
+
+## 更新紀錄
+
+| 日期 | 改動 | 合併 PR |
+| --- | --- | --- |
+| 2026-12-09 | 為中英文 README 新增功能、架構與相關專案章節，並加入圖稿與來源說明。 | [#3](https://github.com/lzhs1995/agent-ops-skills-public/pull/3) |
+| 2026-12-06 | 更新 README 首頁，補充 agent 交接指引，以及實際測試與隱私檢查輸出。 | [#2](https://github.com/lzhs1995/agent-ops-skills-public/pull/2) |
+| 2026-12-01 | 在中英文介紹中加入專案示範影片連結。 | [#1](https://github.com/lzhs1995/agent-ops-skills-public/pull/1) |
+
+目前尚無標記版本。完整紀錄見 [CHANGELOG.md](CHANGELOG.md) 與[已合併的 PR](https://github.com/lzhs1995/agent-ops-skills-public/pulls?q=is%3Apr+is%3Amerged)。
+
+## 引用
+
+如果 Agent Ops Skills 對已發表的研究有幫助，請引用：
+
+```text
+Lu, R. Agent Ops Skills [Computer software]. https://github.com/lzhs1995/agent-ops-skills-public
+```
+
+```bibtex
+@software{Lu_Agent_Ops_Skills,
+author = {Lu, Ruipeng},
+title = {{Agent Ops Skills}},
+url = {https://github.com/lzhs1995/agent-ops-skills-public}
+}
+```
+
+GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff](CITATION.cff) 給出相同的 APA 與 BibTeX 條目。
+
+## Star 歷史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/agent-ops-skills-public&type=Date)](https://star-history.com/#lzhs1995/agent-ops-skills-public&Date)
